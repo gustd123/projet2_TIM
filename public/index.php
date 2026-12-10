@@ -43,16 +43,16 @@ $pdosResultat->closeCursor();
     </header>
     <main>
         <h1>Accueil</h1>
-    <form action="index.php" method="GET">
-        <input type="submit" value="Ajouter une tâche">
+    <form action="Tache/tache.php" method="GET">
+        <input type="submit" name="btn_nouveau" value="Ajouter une nouvelle tâche">
     </form>
     <ul class="liste">
         <? for ($cpt = 0; $cpt < count($arrListes); $cpt++) {
            echo '<li style="border-left: 10px solid #' . $arrListes[$cpt]['hexadecimale'] .';"><a href="#">' . $arrListes[$cpt]['nom_liste'] . '</a> <br> <input type="submit" value="Modifier"> <br> <input type="submit" value="Supprimer"> </li><br>';
         } ?>
     </ul>
-    <form action="index.php" method="GET">
-        <input type="submit" value="Supprimer une tâche">
+    <form action="Tache/tache.php" method="GET">
+        <input type="submit" name="btn_supprimer" value="Supprimer une tâche">
     </form>
     </main>
 </body>

@@ -37,11 +37,12 @@ $pdoConnexion->exec("SET lc_time_names = 'fr_CA'");
 $pdoConnexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 //$pdoConnexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_SILENT);
 
-$strRequete = "SELECT nom_liste, nom_couleur_fr, id_liste, t_liste.id_couleur, id_utilisateur
+$strRequete = "SELECT t_liste.nom_liste, t_couleur.nom_couleur_fr,t_couleur.hexadecimale ,t_liste.id_liste, t_liste.id_couleur, t_utilisateur.id_utilisateur 
 FROM t_liste
 INNER JOIN t_couleur
 ON t_liste.id_couleur = t_couleur.id_couleur
-ORDER BY nom_liste";
+INNER JOIN t_utilisateur on t_liste.id_utilisateur = t_utilisateur.id_utilisateur
+ORDER BY t_liste.id_liste";
 
 $pdosResultat = $pdoConnexion->query($strRequete);
 
@@ -52,10 +53,10 @@ for ($cpt = 0; $ligne = $pdosResultat->fetch(); $cpt++) {
     $arrListes[$cpt]['id_couleur'] = $ligne['id_couleur'];
     $arrListes[$cpt]['id_utilisateur'] = $ligne['id_utilisateur'];
     $arrListes[$cpt]['nom_couleur_fr'] = $ligne['nom_couleur_fr'];
+    $arrListes[$cpt]['hexadecimale'] = $ligne['hexadecimale'];
 }
 $pdosResultat->closeCursor();
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -72,14 +73,19 @@ $pdosResultat->closeCursor();
             </ul>
         </nav>
     </header>
-    <h1>Accueil</h1>
+    <main>
+        <h1>Accueil</h1>
+    <form action="index.php" method="GET">
+        <input type="submit" value="Ajouter une tâche">
+    </form>
     <ul class="liste">
         <? for ($cpt = 0; $cpt < count($arrListes); $cpt++) {
-           echo '<li>' . $arrListes[$cpt]['nom_liste'] . '</li>';
-           echo '<li>' . $arrListes[$cpt]['nom_couleur_fr'] . '</li>';
-           echo '<li><a href="#">Modifier</li>';
-           echo '<li><a href="#">Supprimer</a></li><br>';
+           echo '<li style="border-left: 10px solid #' . $arrListes[$cpt]['hexadecimale'] .';"><a href="#">' . $arrListes[$cpt]['nom_liste'] . '</a> <br> <input type="submit" value="Modifier"> <br> <input type="submit" value="Supprimer"> </li><br>';
         } ?>
     </ul>
+    <form action="index.php" method="GET">
+        <input type="submit" value="Supprimer une tâche">
+    </form>
+    </main>
 </body>
 </html>

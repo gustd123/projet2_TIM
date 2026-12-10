@@ -1,4 +1,5 @@
 <?php
+
 ini_set('display_errors',1); //Permet de voir les erreurs PHP et le no de ligne concerné
 
 // Verifier si l'exécution se fait sur le serveur de développement (local) ou celui de la production:
@@ -33,5 +34,4 @@ $pdoConnexion->exec("SET lc_time_names = 'fr_CA'");
 //Pour obtenir des rapports d'erreurs et d'exception avec errorInfo()
 $pdoConnexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 //$pdoConnexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_SILENT);
-
 ?>

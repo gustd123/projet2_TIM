@@ -58,9 +58,10 @@ $pdosResultat->closeCursor();
 <body>
     <header>
         <nav>
-            <ul>
-                <li><a href="#">Accueil</a></li>
-                <li><a href="#">Liste</a></li>
+            <ul class="nav_principale">
+                <?php echo '<li class="item__nav-principale"><a class="logo" href="' . $niveau . 'index.php">GET IT DONE</a></li>';?>
+                <?php echo '<li class="item__nav-principale"><a class="lien_nav" href="' . $niveau . 'index.php">Accueil</a></li>';?>
+                <?php echo'<li><a class="lien_nav" href="' . $niveau . '../">Quitter</a></li>'; ?>
             </ul>
         </nav>
     </header>
@@ -68,6 +69,7 @@ $pdosResultat->closeCursor();
         <h1>Accueil</h1>
     <form action="Tache/tache.php" method="GET">
         <input type="submit" name="btn_nouveau" value="Ajouter une nouvelle liste">
+        <?php echo '<link rel="stylesheet" href=" ' . $niveau . 'assets/css/styles.css' .' ">'; ?>
     </form>
     <ul class="liste">
         <? for ($cpt = 0; $cpt < count($arrListes); $cpt++) { echo '<form action="index.php" method="GET"><input type="hidden" name="id_liste" value="' .$arrListes[$cpt]['id_liste'] . '">';
@@ -77,5 +79,11 @@ $pdosResultat->closeCursor();
     </ul>
     <?php if ($strCode == 'supprimer') { echo $strMessageNotif; } ?>
     </main>
+    <footer>
+        <ul>
+            <?php echo '<li class="item__nav-principale"><a class="logo" href="' . $niveau . 'index.php">GET IT DONE</a></li>';?>
+            <small>Droits d'auteur © 2026 par Gustavo Daniel Zeve.
+        </ul>
+    </footer>
 </body>
 </html>

@@ -48,9 +48,20 @@ $pdosResultatListe->closeCursor();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title></title>
+    <?php echo '<link rel="stylesheet" href=" ' . $niveau . 'assets/css/styles.css' .' ">'; ?>
+    <title>Liste</title>
 </head>
 <body>
+    <header>
+        <nav>
+            <ul class="nav_principale">
+                <?php echo '<li class="item__nav-principale"><a class="logo" href="' . $niveau . 'index.php">GET IT DONE</a></li>';?>
+                <?php echo '<li class="item__nav-principale"><a class="lien_nav" href="' . $niveau . 'index.php">Accueil</a></li>';?>
+                <?php echo'<li><a class="lien_nav" href="' . $niveau . '../">Quitter</a></li>'; ?>
+            </ul>
+        </nav>
+    </header>
+    <main>
     <?php echo '<h1 style="border-left: 10px solid #' . $arrListeH1[0]['hexadecimale'] . '; padding: 1rem;">' . $arrListeH1[0]['nom_liste'] . '</h1>'; ?>
     <ul>
     <?php for ($cpt = 0; $cpt < count($arrItems); $cpt++) { echo '<li>';
@@ -60,5 +71,12 @@ $pdosResultatListe->closeCursor();
     }
     ?>
 </ul>
+    </main>
+    <footer>
+        <ul>
+            <?php echo '<li class="item__nav-principale"><a class="logo" href="' . $niveau . 'index.php">GET IT DONE</a></li>';?>
+            <small>Droits d'auteur © 2026 par Gustavo Daniel Zeve.
+        </ul>
+    </footer>
 </body>
 </html>

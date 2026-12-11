@@ -58,8 +58,19 @@ if ($strCode == 'ajouter') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <?php if($strCode == 'nouveau') {echo '<title>Ajouter une nouvelle liste</title>';} ?>
+    <?php echo '<link rel="stylesheet" href=" ' . $niveau . 'assets/css/styles.css' .' ">'; ?>
 </head>
 <body>
+    <header>
+        <nav>
+            <ul class="nav_principale">
+                <?php echo '<li class="item__nav-principale"><a class="logo" href="' . $niveau . 'index.php">GET IT DONE</a></li>';?>
+                <?php echo '<li class="item__nav-principale"><a class="lien_nav" href="' . $niveau . 'index.php">Accueil</a></li>';?>
+                <?php echo'<li><a class="lien_nav" href="' . $niveau . '../">Quitter</a></li>'; ?>
+            </ul>
+        </nav>
+    </header>
+    <main>
     <?php if ($strCode == 'nouveau') { echo '<form action="Tache.php" method="GET">';
         echo '<a href="'. $niveau .'index.php">Annuler</a><h1>Ajouter une nouvelle liste</h1><fieldset><ul><li><label for="nom_liste">Nom de la liste </label><input id="nom_liste" name="nom_liste" type="text" value="" required></li><li><p>Choisissez une couleur</p>';
         for ($cpt = 0; $cpt < count($arrNouveau); $cpt++) {
@@ -69,5 +80,12 @@ if ($strCode == 'ajouter') {
     }
     if ($strCode == 'ajouter'){ echo '<h1>Liste ajoutée!</h1><a href="'. $niveau .'index.php">Retourner dans la page des listes</a>';}
 ?>
+    </main>
+    <footer>
+        <ul>
+            <?php echo '<li class="item__nav-principale"><a class="logo" href="' . $niveau . 'index.php">GET IT DONE</a></li>';?>
+            <small>Droits d'auteur © 2026 par Gustavo Daniel Zeve.
+        </ul>
+    </footer>
 </body>
 </html>

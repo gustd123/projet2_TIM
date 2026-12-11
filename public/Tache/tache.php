@@ -1,9 +1,15 @@
 <?php
 $strCode = '';
 $niveau = '../';
+$intIdCouleur = 0;
+
 include($niveau . 'assets/inc/config.inc.php');
 
 switch (true) {
+    case (isset($_GET['btn_ajouter'])):
+    $strCode = 'ajouter';
+    break;
+
     case (isset($_GET['btn_supprimer'])):
     $strCode = 'supprimer';
     break;
@@ -14,31 +20,35 @@ switch (true) {
 }
 
 if ($strCode == 'nouveau') {
-    echo 'test-nouveau';
-$strRequeteNouveau = "SELECT t_liste.nom_liste, t_couleur.nom_couleur_fr,t_couleur.hexadecimale ,t_liste.id_liste, t_liste.id_couleur, t_utilisateur.id_utilisateur 
-FROM t_liste
-INNER JOIN t_couleur
-ON t_liste.id_couleur = t_couleur.id_couleur
-INNER JOIN t_utilisateur on t_liste.id_utilisateur = t_utilisateur.id_utilisateur
-ORDER BY t_liste.id_liste";
+    $strRequeteNouveau = "SELECT id_couleur, nom_couleur_fr, hexadecimale
+    FROM t_couleur
+    ORDER BY nom_couleur_fr";
+    $pdosResultat = $pdoConnexion->query($strRequeteNouveau);
 
-$pdosResultat = $pdoConnexion->query($strRequeteNouveau);
-
-$arrNouveau = array();
-for ($cpt = 0; $ligne = $pdosResultat->fetch(); $cpt++) {
-	$arrNouveau[$cpt]['nom_liste'] = $ligne['nom_liste'];
-    $arrNouveau[$cpt]['id_liste'] = $ligne['id_liste'];
-    $arrNouveau[$cpt]['id_couleur'] = $ligne['id_couleur'];
-    $arrNouveau[$cpt]['id_utilisateur'] = $ligne['id_utilisateur'];
-    $arrNouveau[$cpt]['nom_couleur_fr'] = $ligne['nom_couleur_fr'];
-    $arrNouveau[$cpt]['hexadecimale'] = $ligne['hexadecimale'];
-}
-$pdosResultat->closeCursor();
-
+    $arrNouveau = array();
+    for ($cpt = 0; $ligne = $pdosResultat->fetch(); $cpt++) {
+        $arrNouveau[$cpt]['id_couleur'] = $ligne['id_couleur'];
+        $arrNouveau[$cpt]['nom_couleur_fr'] = $ligne['nom_couleur_fr'];
+        $arrNouveau[$cpt]['hexadecimale'] = $ligne['hexadecimale'];
+    }
+    $pdosResultat->closeCursor();
 }
 
-if ($strCode == 'supprimer') {
-    echo 'test-suppression';
+if ($strCode == 'ajouter') {
+    $arrDetailsListe = array();
+    $arrDetailsListe[0]['nom_liste'] = $_GET['nom_liste'];
+    $arrDetailsListe[0]['id_couleur'] = (int)$_GET['id_couleur'];
+    $arrDetailsListe[0]['id_utilisateur'] = 1;
+
+    $strRequeteDonneesListe = "INSERT INTO t_liste " .
+    "(nom_liste, id_couleur, id_utilisateur) " .
+    "VALUES ('" .
+    $arrDetailsListe[0]["nom_liste"] . "'," .
+    $arrDetailsListe[0]["id_couleur"] . "," .
+    $arrDetailsListe[0]["id_utilisateur"] . ")";
+
+    $pdosRequeteDonneesListe = $pdoConnexion->query($strRequeteDonneesListe);
+    $pdosRequeteDonneesListe->closeCursor();
 }
 
 ?>
@@ -47,12 +57,17 @@ if ($strCode == 'supprimer') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <?php if($strCode == 'nouveau') {echo '<title>Ajouter une nouvelle tâche</title>';} ?>
+    <?php if($strCode == 'nouveau') {echo '<title>Ajouter une nouvelle liste</title>';} ?>
 </head>
 <body>
-    <?php if ($strCode == 'nouveau') {
-        echo '<ul><li><label for="nom_liste">Nom de la liste </label><input id="nom_liste" name="nom_liste" type="text" value=""></li>';
-        echo '<li><input type="checkbox">'. $arrNouveau[0]['nom_couleur_fr'] .'</li>';
-    }?>
+    <?php if ($strCode == 'nouveau') { echo '<form action="Tache.php" method="GET">';
+        echo '<a href="'. $niveau .'index.php">Annuler</a><h1>Ajouter une nouvelle liste</h1><fieldset><ul><li><label for="nom_liste">Nom de la liste </label><input id="nom_liste" name="nom_liste" type="text" value="" required></li><li><p>Choisissez une couleur</p>';
+        for ($cpt = 0; $cpt < count($arrNouveau); $cpt++) {
+            echo '<div style="background-color: #' . $arrNouveau[$cpt]['hexadecimale'] . '; width: 12rem; padding: 0.4rem;"><input type="radio" name="id_couleur" id="couleur_' . $arrNouveau[$cpt]['id_couleur'] . '"value="' . $arrNouveau[$cpt]['id_couleur'] . '" required>';
+            echo '<label for="couleur_' . $arrNouveau[$cpt]['id_couleur'] . '">'. $arrNouveau[$cpt]['nom_couleur_fr'] . '</label></div>';}
+              echo '</li><input type="submit" name="btn_ajouter" value="Ajouter"></fieldset></form>';
+    }
+    if ($strCode == 'ajouter'){ echo '<h1>Liste ajoutée!</h1><a href="'. $niveau .'index.php">Retourner dans la page des listes</a>';}
+?>
 </body>
 </html>

@@ -71,7 +71,7 @@ if ($strCode == 'ajouter') {
         </nav>
     </header>
     <main>
-    <?php if ($strCode == 'nouveau') { echo '<form action="Tache.php" method="GET">';
+    <?php if ($strCode == 'nouveau') { echo '<form action="tache.php" method="GET">';
         echo '<a href="'. $niveau .'index.php">Annuler</a><h1>Ajouter une nouvelle liste</h1><fieldset><ul><li><label for="nom_liste">Nom de la liste </label><input id="nom_liste" name="nom_liste" type="text" value="" required></li><li><p>Choisissez une couleur</p>';
         for ($cpt = 0; $cpt < count($arrNouveau); $cpt++) {
             echo '<div style="background-color: #' . $arrNouveau[$cpt]['hexadecimale'] . '; width: 12rem; padding: 0.4rem;"><input type="radio" name="id_couleur" id="couleur_' . $arrNouveau[$cpt]['id_couleur'] . '"value="' . $arrNouveau[$cpt]['id_couleur'] . '" required>';

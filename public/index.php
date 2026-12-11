@@ -72,7 +72,7 @@ $pdosResultat->closeCursor();
         <?php echo '<link rel="stylesheet" href=" ' . $niveau . 'assets/css/styles.css' .' ">'; ?>
     </form>
     <ul class="liste">
-        <? for ($cpt = 0; $cpt < count($arrListes); $cpt++) { echo '<form action="index.php" method="GET"><input type="hidden" name="id_liste" value="' .$arrListes[$cpt]['id_liste'] . '">';
+        <?php for ($cpt = 0; $cpt < count($arrListes); $cpt++) { echo '<form action="index.php" method="GET"><input type="hidden" name="id_liste" value="' .$arrListes[$cpt]['id_liste'] . '">';
            echo '<li class="liste-liste" style="border-left: 10px solid #' . $arrListes[$cpt]['hexadecimale'] .';"><a href="liste/liste.php?id_liste=' . $arrListes[$cpt]['id_liste'] . '">' . $arrListes[$cpt]['nom_liste'] .
             '</a> <br> <input type="submit" value="Modifier"> <br> <input name="btn_supprimer" type="submit" value="Supprimer"> </li><br></form>';
         } ?>

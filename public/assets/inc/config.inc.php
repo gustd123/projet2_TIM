@@ -10,11 +10,11 @@ if ($blnLocal) {
     $strUser = 'root';
     $strPassword = 'root';
 } else {
-    $strHost = 'timunix3.cegep-ste-foy.qc.ca';
+    $strHost = 'timunix3.csfoy.ca';
     $strPort = '3306';
-    $strBD = 'NOM_BD_SUR_LE_SERVEUR';
-    $strUser = 'UTILISATEUR_MYSQL';
-    $strPassword = 'MOT_DE_PASSE_MYSQL';
+    $strBD = '26_rpni1_P2_gustavo';
+    $strUser = '26_pwem_gustavo';
+    $strPassword = '2544328*T1m';
 }
 // Data Source Name
 $strDsn = 'mysql:dbname=' . $strBD .';host=' . $strHost .';port=' . $strPort .';charset=utf8mb4';

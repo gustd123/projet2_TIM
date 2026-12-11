@@ -80,9 +80,9 @@ $pdosResultat->closeCursor();
     <?php if ($strCode == 'supprimer') { echo $strMessageNotif; } ?>
     </main>
     <footer>
-        <ul>
+        <ul class="">
             <?php echo '<li class="item__nav-principale"><a class="logo" href="' . $niveau . 'index.php">GET IT DONE</a></li>';?>
-            <small>Droits d'auteur © 2026 par Gustavo Daniel Zeve.
+            <small>Droits d'auteur © 2026 par Gustavo Daniel Zeve.</small>
         </ul>
     </footer>
 </body>

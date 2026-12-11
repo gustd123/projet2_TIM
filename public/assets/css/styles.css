@@ -55,7 +55,7 @@ header {
 }
 
 main {
-    padding: 1rem;
+    padding: 0.2rem;
     display: block;
     margin: 0 auto;
     width: 470px;
@@ -84,3 +84,12 @@ small {
     font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
+.liste-liste {
+    display: flex;
+    padding: 1rem;
+    width: 430px;
+    border: solid 2px rgb(212, 212, 212);
+    border-radius: 0.4rem;
+    margin-left: -1.5rem;
+    box-shadow: 2px 2px 4px 2px rgb(218, 218, 218);
+}

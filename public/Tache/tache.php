@@ -10,8 +10,9 @@ switch (true) {
     $strCode = 'ajouter';
     break;
 
-    case (isset($_GET['btn_supprimer'])):
-    $strCode = 'supprimer';
+    case (isset($_GET['btn_modifier'])):
+    $intIdListe = (int)$_GET['id_liste'];
+    $strCode = 'modifier';
     break;
 
     case (isset($_GET['btn_nouveau'])):

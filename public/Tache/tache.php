@@ -102,7 +102,8 @@ if ($strCode == 'enregistrer') {
             <ul class="nav_principale">
                 <?php echo '<li class="item__nav-principale"><a class="logo" href="' . $niveau . 'index.php">GET IT DONE</a></li>';?>
                 <?php echo '<li class="item__nav-principale"><a class="lien_nav" href="' . $niveau . 'index.php">Accueil</a></li>';?>
-                <?php echo'<li><a class="lien_nav" href="' . $niveau . '../">Quitter</a></li>'; ?>
+                <li class="icon_nav"><img style="display: block; width: 1.5rem;" src="../assets/images/bell.png"></li>
+                <li class="icon_nav"><img style="display: block; width: 1.5rem;" src="../assets/images/user.png"></li>
             </ul>
         </nav>
     </header>
@@ -110,16 +111,16 @@ if ($strCode == 'enregistrer') {
     <?php if ($strCode == 'nouveau') { echo '<form action="tache.php" method="GET">';
         echo '<a href="'. $niveau .'index.php">Annuler</a><h1>Ajouter une nouvelle liste</h1><fieldset><ul><li><label for="nom_liste">Nom de la liste </label><input id="nom_liste" name="nom_liste" type="text" value="" required></li><li><p>Choisissez une couleur</p>';
         for ($cpt = 0; $cpt < count($arrNouveau); $cpt++) {
-            echo '<div style="background-color: #' . $arrNouveau[$cpt]['hexadecimale'] . '; width: 12rem; padding: 0.4rem;"><input type="radio" name="id_couleur" id="couleur_' . $arrNouveau[$cpt]['id_couleur'] . '"value="' . $arrNouveau[$cpt]['id_couleur'] . '" required>';
+            echo '<div style="background-color: #' . $arrNouveau[$cpt]['hexadecimale'] . ';padding: 0.4rem; border-radius: 1rem; margin-bottom: 0.2rem;"><input type="radio" name="id_couleur" id="couleur_' . $arrNouveau[$cpt]['id_couleur'] . '"value="' . $arrNouveau[$cpt]['id_couleur'] . '" required>';
             echo '<label for="couleur_' . $arrNouveau[$cpt]['id_couleur'] . '">'. $arrNouveau[$cpt]['nom_couleur_fr'] . '</label></div>';}
               echo '</li><input type="submit" name="btn_ajouter" value="Ajouter"></fieldset></form>';
     }
     if ($strCode == 'ajouter'){ echo '<h1>Liste ajoutée!</h1><a href="'. $niveau .'index.php">Retourner dans la page des listes</a>';}
     if ($strCode == 'modifier') { echo '<a href="' . $niveau . 'index.php">Annuler</a>';
         echo '<h1>Modifier la liste</h1><form action="tache.php" method="GET"><input type="hidden" name="id_liste" value="' . $intIdListe . '"><fieldset>';
-        echo '<label for="nom_liste">Nom de la liste</label><input type="text" id="nom_liste" name="nom_liste" value="' . htmlspecialchars($arrDetailsListe[0]['nom_liste']) .'" required>';
+        echo '<label for="nom_liste">Nom de la liste</label><input type="text" id="nom_liste" name="nom_liste" value="' . $arrDetailsListe[0]['nom_liste'] .'" required>';
         echo '<p>Choisissez une couleur</p>';
-        for ($cpt = 0; $cpt < count($arrNouveau); $cpt++) { echo '<div style="background-color: #' . $arrNouveau[$cpt]['hexadecimale'] .'; padding: 0.4rem;">';echo '<input type="radio" name="id_couleur" id="couleur_' . $arrNouveau[$cpt]['id_couleur'] . '" value="' . $arrNouveau[$cpt]['id_couleur'] . '" required>';
+        for ($cpt = 0; $cpt < count($arrNouveau); $cpt++) { echo '<div style="background-color: #' . $arrNouveau[$cpt]['hexadecimale'] .'; padding: 0.4rem; border-radius: 1rem; margin-bottom: 0.2rem;">';echo '<input type="radio" name="id_couleur" id="couleur_' . $arrNouveau[$cpt]['id_couleur'] . '" value="' . $arrNouveau[$cpt]['id_couleur'] . '" required>';
         echo '<label for="couleur_' . $arrNouveau[$cpt]['id_couleur'] . '">' . $arrNouveau[$cpt]['nom_couleur_fr'] . '</label></div>';
     }
     echo '<input type="submit" name="btn_enregistrer"value="Enregistrer"></fieldset></form>';

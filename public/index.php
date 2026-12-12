@@ -61,14 +61,15 @@ $pdosResultat->closeCursor();
             <ul class="nav_principale">
                 <?php echo '<li class="item__nav-principale"><a class="logo" href="' . $niveau . 'index.php">GET IT DONE</a></li>';?>
                 <?php echo '<li class="item__nav-principale"><a class="lien_nav" href="' . $niveau . 'index.php">Accueil</a></li>';?>
-                <?php echo'<li><a class="lien_nav" href="' . $niveau . '../">Quitter</a></li>'; ?>
+                <li class="icon_nav"><img style="display: block; width: 1.5rem;" src="assets/images/bell.png"></li>
+                <li class="icon_nav"><img style="display: block; width: 1.5rem;" src="assets/images/user.png"></li>
             </ul>
         </nav>
     </header>
     <main>
         <h1>Accueil</h1>
     <form action="Tache/tache.php" method="GET">
-        <input type="submit" name="btn_nouveau" value="Ajouter une nouvelle liste">
+        <input class="btn-nouveau" type="submit" name="btn_nouveau" value=" + Ajouter une nouvelle liste">
         <?php echo '<link rel="stylesheet" href=" ' . $niveau . 'assets/css/styles.css' .' ">'; ?>
     </form>
     <ul class="liste">

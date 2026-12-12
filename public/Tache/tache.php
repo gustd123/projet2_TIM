@@ -18,9 +18,29 @@ switch (true) {
     case (isset($_GET['btn_nouveau'])):
     $strCode = 'nouveau';
     break;
+
+    case (isset($_GET['btn_enregistrer']) && isset($_GET['id_liste'])):
+    $intIdListe = (int)$_GET['id_liste'];
+    $strCode = 'enregistrer';
+    break;
 }
 
-if ($strCode == 'nouveau') {
+if ($strCode == 'modifier') {
+    $strRequeteModifier = "SELECT id_liste, nom_liste, id_couleur
+    FROM t_liste
+    WHERE id_liste = $intIdListe";
+    $pdosResultatModifier = $pdoConnexion->query($strRequeteModifier);
+
+    $arrDetailsListe = array();
+    for ($cpt = 0; $ligne = $pdosResultatModifier->fetch(); $cpt++) {
+        $arrDetailsListe[$cpt]['id_liste'] = $ligne['id_liste'];
+        $arrDetailsListe[$cpt]['nom_liste'] = $ligne['nom_liste'];
+        $arrDetailsListe[$cpt]['id_couleur'] = $ligne['id_couleur'];
+    }
+    $pdosResultatModifier->closeCursor();
+}
+
+if ($strCode == 'nouveau' || $strCode == 'modifier') {
     $strRequeteNouveau = "SELECT id_couleur, nom_couleur_fr, hexadecimale
     FROM t_couleur
     ORDER BY nom_couleur_fr";
@@ -52,6 +72,21 @@ if ($strCode == 'ajouter') {
     $pdosRequeteDonneesListe->closeCursor();
 }
 
+if ($strCode == 'enregistrer') {
+    $arrDetailsListe = array();
+    $arrDetailsListe[0]['nom_liste'] = $_GET['nom_liste'];
+    $arrDetailsListe[0]['id_couleur'] = (int)$_GET['id_couleur'];
+
+    $strRequeteModificationListe = "UPDATE t_liste SET
+    nom_liste = '" .
+    $arrDetailsListe[0]['nom_liste'] . "',
+    id_couleur = " .
+    $arrDetailsListe[0]['id_couleur'] . "
+    WHERE id_liste = " . $intIdListe;
+
+    $pdosRequeteModificationListe = $pdoConnexion->query($strRequeteModificationListe);
+    $pdosRequeteModificationListe->closeCursor();
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -80,12 +115,22 @@ if ($strCode == 'ajouter') {
               echo '</li><input type="submit" name="btn_ajouter" value="Ajouter"></fieldset></form>';
     }
     if ($strCode == 'ajouter'){ echo '<h1>Liste ajoutée!</h1><a href="'. $niveau .'index.php">Retourner dans la page des listes</a>';}
+    if ($strCode == 'modifier') { echo '<a href="' . $niveau . 'index.php">Annuler</a>';
+        echo '<h1>Modifier la liste</h1><form action="tache.php" method="GET"><input type="hidden" name="id_liste" value="' . $intIdListe . '"><fieldset>';
+        echo '<label for="nom_liste">Nom de la liste</label><input type="text" id="nom_liste" name="nom_liste" value="' . htmlspecialchars($arrDetailsListe[0]['nom_liste']) .'" required>';
+        echo '<p>Choisissez une couleur</p>';
+        for ($cpt = 0; $cpt < count($arrNouveau); $cpt++) { echo '<div style="background-color: #' . $arrNouveau[$cpt]['hexadecimale'] .'; padding: 0.4rem;">';echo '<input type="radio" name="id_couleur" id="couleur_' . $arrNouveau[$cpt]['id_couleur'] . '" value="' . $arrNouveau[$cpt]['id_couleur'] . '" required>';
+        echo '<label for="couleur_' . $arrNouveau[$cpt]['id_couleur'] . '">' . $arrNouveau[$cpt]['nom_couleur_fr'] . '</label></div>';
+    }
+    echo '<input type="submit" name="btn_enregistrer"value="Enregistrer"></fieldset></form>';
+}
+if ($strCode == 'enregistrer') {echo '<h1>Liste modifiée!</h1><a href="' . $niveau . 'index.php">Retourner dans la page des listes</a>';}
 ?>
     </main>
     <footer>
         <ul>
             <?php echo '<li class="item__nav-principale"><a class="logo" href="' . $niveau . 'index.php">GET IT DONE</a></li>';?>
-            <small>Droits d'auteur © 2026 par Gustavo Daniel Zeve.
+            <small>Droits d'auteur © 2026 par Gustavo Daniel Zeve.</small>
         </ul>
     </footer>
 </body>
